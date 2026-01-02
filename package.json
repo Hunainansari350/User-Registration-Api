@@ -1,0 +1,29 @@
+{
+  "name": "user-registration-api",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "nodemon server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hunainansari350/User-Registration-Api.git"
+  },
+  "author": "Hunain_Ahmed",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Hunainansari350/User-Registration-Api/issues"
+  },
+  "homepage": "https://github.com/Hunainansari350/User-Registration-Api#readme",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "bcryptjs": "^3.0.3",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}
