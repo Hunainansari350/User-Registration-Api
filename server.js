@@ -26,21 +26,39 @@ app.post("/registration", async (req, res) => {
 
     var hashpass = await bcrypt.hash(userpass, salt);
 
-  if(!username || !useremail || !userpass){
-       return res.send("All fields need to fill");
-     }
-     
+    if (!username || !useremail || !userpass) {
+        return res.send("All fields need to fill");
+    }
+
     var newuserData = {
         username,
         useremail,
         userpass: hashpass
     }
-   
+
     await userData.create(newuserData);
 
     return res.send(newuserData);
 })
 
+//Api: http://localhost:5000/Login
+
+app.post("/Login", async (req, res) => {
+    const { useremail, userpass } = req.body;
+    if(!useremail || !userpass){
+        return res.send("Kindly fill out the properties");
+    }
+    var userAvail = await userData.find({useremail});
+
+    var DB_PASS = userAvail[0].userpass;
+
+    var ValidOrNot = await bcrypt.compare(userpass, DB_PASS);
+
+    if(!ValidOrNot){
+        return res.send("Something went wrong");
+    }
+    return res.send("Account Login Successfully");
+})
 
 app.listen(5000, () => {
     ConnectDB();
