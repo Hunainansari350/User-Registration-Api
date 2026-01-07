@@ -45,18 +45,24 @@ app.post("/registration", async (req, res) => {
 
 app.post("/Login", async (req, res) => {
     const { useremail, userpass } = req.body;
-    if(!useremail || !userpass){
+
+    if (!useremail || !userpass) {
         return res.send("Kindly fill out the properties");
     }
-    var userAvail = await userData.find({useremail});
+    var userAvail = await userData.findOne({ useremail });
 
-    var DB_PASS = userAvail[0].userpass;
+    if (!userAvail) {
+        return res.send("Something went wrong");
+    }
+
+    var DB_PASS = userAvail.userpass;
 
     var ValidOrNot = await bcrypt.compare(userpass, DB_PASS);
 
-    if(!ValidOrNot){
+    if (!ValidOrNot) {
         return res.send("Something went wrong");
     }
+
     return res.send("Account Login Successfully");
 })
 
